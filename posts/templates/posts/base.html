@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InstaWeb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding-bottom: 60px;
+            background-color: #fafafa;
+        }
+        .header {
+            position: sticky;
+            top: 0;
+            background: #fff;
+            border-bottom: 1px solid #dbdbdb;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .main-content {
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .navbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            border-top: 1px solid #dbdbdb;
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            z-index: 1000;
+        }
+        .navbar a {
+            color: #262626;
+            text-decoration: none;
+            font-size: 20px;
+        }
+        .navbar a:hover {
+            color: #0095f6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>InstaWeb</h1>
+        <a href="/inbox/" style="color:#262626; text-decoration:none;"><i class="far fa-paper-plane" style="font-size: 20px;"></i></a>
+    </div>
+
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <div class="navbar">
+        <a href="/"><i class="fas fa-home"></i></a>
+        <a href="/"><i class="fas fa-search"></i></a>
+        <a href="/create/"><i class="far fa-plus-square"></i></a>
+        <a href="/reels/"><i class="fas fa-film"></i></a>
+        <a href="/profile/aditya/"><i class="far fa-user"></i></a>
+    </div>
+<a href="{% url 'search_view' %}"><i class="fas fa-search"></i></a>
+
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings and Privacy</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #000; color: #fff; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: #121212; padding: 20px; border-radius: 8px; }
+        .back-btn { display: inline-block; margin-bottom: 15px; color: #0095f6; text-decoration: none; font-weight: 600; }
+        h2 { border-bottom: 1px solid #262626; padding-bottom: 10px; margin-top: 0; font-size: 20px; }
+        .section-title { font-size: 12px; color: #a8a8a8; margin: 20px 0 10px 0; font-weight: 600; text-transform: uppercase; }
+        .option { padding: 15px 0; border-bottom: 1px solid #262626; display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: #fff; }
+        .action-option { padding: 15px 0; margin-top: 15px; border-top: 1px solid #262626; font-size: 15px; font-weight: 600; cursor: pointer; display: block; }
+        .logout-text { color: #ed4956; }
+        .login-text { color: #0095f6; }
+        a { text-decoration: none; color: inherit; display: block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'profile' request.user.username %}" class="back-btn">&larr; Back to Profile</a>
+        <h2>Settings and privacy</h2>
+        
+        <div class="section-title">Your Account</div>
+        <a href="{% url 'account_center' %}">
+            <div class="option">
+                <span>Account Center</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+
+        <div class="section-title">How You Use Instagram</div>
+        <a href="{% url 'dark_mode' %}">
+            <div class="option">
+                <span>Dark Mode</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+        <a href="{% url 'language' %}">
+            <div class="option">
+                <span>Language</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+
+        <div class="section-title">Who Can See Your Content</div>
+        <a href="{% url 'privacy_settings' %}">
+            <div class="option">
+                <span>Privacy</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+        <a href="{% url 'block_mute' %}">
+            <div class="option">
+                <span>Block / Mute</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+
+        <div class="section-title">Security & Safety</div>
+        <a href="{% url 'security_settings' %}">
+            <div class="option">
+                <span>Security</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+        <a href="{% url 'two_factor' %}">
+            <div class="option">
+                <span>Two-Factor Authentication</span>
+                <span>&gt;</span>
+            </div>
+        </a>
+
+        <!-- Login / Add Account & Logout Links -->
+        <a href="{% url 'login' %}">
+            <div class="action-option login-text">
+                Add account / Log in
+            </div>
+        </a>
+
+        <a href="/accounts/logout/">
+            <div class="action-option logout-text">
+                Log Out
+            </div>
+        </a>
+    </div>
+</body>
+</html>

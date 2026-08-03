@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications • Instagram</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #fafafa; color: #262626; padding-bottom: 60px; }
+        .container { max-width: 600px; margin: 0 auto; background: #fff; min-height: 100vh; border-left: 1px solid #dbdbdb; border-right: 1px solid #dbdbdb; }
+        .header { padding: 15px 20px; font-size: 20px; font-weight: bold; border-bottom: 1px solid #dbdbdb; }
+        .notif-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid #efefef; font-size: 14px; }
+        .notif-left { display: flex; align-items: center; gap: 12px; }
+        .avatar { width: 44px; height: 44px; border-radius: 50%; background: #0095f6; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; overflow: hidden; }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .notif-text span { font-weight: bold; }
+        .time { font-size: 12px; color: #8e8e8e; margin-top: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">Notifications</div>
+
+        <div class="notif-list">
+            {% for notif in notifications %}
+                <div class="notif-item">
+                    <div class="notif-left">
+                        <div class="avatar">
+                            {% if notif.sender.profile.profile_pic %}
+                                <img src="{{ notif.sender.profile.profile_pic.url }}" alt="">
+                            {% else %}
+                                {{ notif.sender.username|slice:":1"|upper }}
+                            {% endif %}
+                        </div>
+                        <div class="notif-content">
+                            <div class="notif-text">
+                                <span>{{ notif.sender.username }}</span> 
+                                {% if notif.notification_type == 'like' %}
+                                    liked your post.
+                                {% elif notif.notification_type == 'comment' %}
+                                    commented: "{{ notif.text }}"
+                                {% elif notif.notification_type == 'follow' %}
+                                    started following you.
+                                {% elif notif.notification_type == 'mention' %}
+                                    mentioned you in a comment.
+                                {% elif notif.notification_type == 'live' %}
+                                    started a live video.
+                                {% endif %}
+                            </div>
+                            <div class="time">{{ notif.created_at|timesince }} ago</div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p style="text-align: center; color: #8e8e8e; padding: 40px;">कोई नई नोटिफिकेशन नहीं है।</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

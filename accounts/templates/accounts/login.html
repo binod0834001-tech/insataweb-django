@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+</head>
+<body>
+    <h2>लॉगिन करें (Login)</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Login</button>
+    </form>
+    <p>खाता नहीं है? <a href="{% url 'signup' %}">Sign Up करें</a></p>
+</body>
+</html>

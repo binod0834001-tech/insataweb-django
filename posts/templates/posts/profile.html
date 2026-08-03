@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ profile_user.username }} - Profile</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding-bottom: 60px; /* Space for bottom nav */
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            font-weight: bold;
+            font-size: 18px;
+            border-bottom: 0.5px solid #262626;
+        }
+        .profile-section {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            justify-content: space-between;
+        }
+        .profile-pic {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid #dbdbdb;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-grow: 1;
+            text-align: center;
+        }
+        .stat-count {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #a8a8a8;
+        }
+        .bio-section {
+            padding: 0 15px 10px 15px;
+            font-size: 14px;
+        }
+        .username-title {
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            padding: 0 15px 15px 15px;
+        }
+        .btn {
+            flex: 1;
+            padding: 7px;
+            background-color: #efefef;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+        .highlights {
+            display: flex;
+            gap: 15px;
+            padding: 10px 15px;
+            overflow-x: auto;
+            border-bottom: 0.5px solid #262626;
+        }
+        .highlight-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #fff;
+        }
+        .highlight-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid #ff0055;
+            padding: 2px;
+            object-fit: cover;
+        }
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 0.5px solid #262626;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            font-size: 20px;
+            cursor: pointer;
+            border-bottom: 1.5px solid transparent;
+            color: #8e8e8e;
+        }
+        .tab.active {
+            border-bottom: 2px solid #fff;
+            color: #fff;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .grid img {
+            width: 100%;
+            height: 125px;
+            object-fit: cover;
+        }
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #000;
+            border-top: 0.5px solid #262626;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+        .bottom-nav a {
+            color: #fff;
+            font-size: 22px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Username Header -->
+    <div class="header">
+        <span>{{ profile_user.username }}</span>
+        <span>&#8803;</span>
+    </div>
+
+    <!-- Profile Info & Stats -->
+    <div class="profile-section">
+        <div>
+            {% if profile.profile_photo %}
+                <img src="{{ profile.profile_photo.url }}" class="profile-pic" alt="Profile">
+            {% else %}
+                <img src="https://via.placeholder.com/150" class="profile-pic" alt="Default Profile">
+            {% endif %}
+        </div>
+        
+        <div class="stats">
+            <div>
+                <div class="stat-count">{{ posts.count }}</div>
+                <div class="stat-label">posts</div>
+            </div>
+            <div>
+                <div class="stat-count">1200</div>
+                <div class="stat-label">followers</div>
+            </div>
+            <div>
+                <div class="stat-count">180</div>
+                <div class="stat-label">following</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bio Section -->
+    <div class="bio-section">
+        <div class="username-title">{{ profile_user.first_name|default:profile_user.username }}</div>
+        <div>{{ profile.bio|default:"Digital creator" }}</div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+        <a href="{% url 'edit_profile' %}" class="btn">Edit profile</a>
+        <button class="btn" onclick="shareProfile()">Share profile</button>
+    </div>
+
+    <!-- Highlights Section -->
+    <div class="highlights">
+        <div class="highlight-item">
+            <img src="https://via.placeholder.com/60" class="highlight-circle" alt="Highlight">
+            <span>New</span>
+        </div>
+    </div>
+
+    <!-- Profile Tabs -->
+    <div class="tabs">
+        <div class="tab active">&#9638;</div>
+        <div class="tab">&#128249;</div>
+        <div class="tab">&#128100;</div>
+    </div>
+
+    <!-- Post Grid -->
+    <div class="grid">
+        {% for post in posts %}
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="Post">
+            {% endif %}
+        {% empty %}
+            <p style="grid-column: span 3; text-align: center; color: #777; padding: 20px;">No posts yet</p>
+        {% endfor %}
+    </div>
+
+    <!-- Bottom Navigation Bar (Instagram Style) -->
+    <div class="bottom-nav">
+        <a href="{% url 'home_feed' %}" title="Home">&#8962;</a>
+        <a href="{% url 'search_view' %}" title="Search">&#128269;</a>
+        <a href="{% url 'create_post' %}" title="Add Post">&#43;</a>
+        <a href="{% url 'reels' %}" title="Reels">&#127902;</a>
+        <a href="{% url 'profile_view' request.user.username %}" title="Profile">&#128100;</a>
+    </div>
+
+    <script>
+        function shareProfile() {
+            if(navigator.share) {
+                navigator.share({
+                    title: 'Instagram Profile',
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(window.location.href);
+                alert('Profile link copied!');
+            }
+        }
+    </script>
+</body>
+</html>

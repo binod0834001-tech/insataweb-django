@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Settings</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+        .header { padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #1c1c1e; }
+        .header a { color: #fff; text-decoration: none; font-size: 22px; margin-right: 15px; }
+        .header h2 { font-size: 18px; font-weight: 600; margin: 0; }
+        .menu-list { background: #1c1c1e; margin: 15px; border-radius: 12px; overflow: hidden; }
+        .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid #2c2c2e; color: #fff; cursor: pointer; }
+        .menu-item:last-child { border-bottom: none; }
+        .checkmark { color: #0095f6; font-weight: bold; display: none; }
+        .checkmark.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="{% url 'settings' %}">←</a>
+        <h2 id="page-title">Language</h2>
+    </div>
+    <div class="menu-list">
+        <div class="menu-item" onclick="selectLanguage('en')">
+            <span>English (UK)</span>
+            <span id="check-en" class="checkmark">✓</span>
+        </div>
+        <div class="menu-item" onclick="selectLanguage('hi')">
+            <span>हिन्दी (Hindi)</span>
+            <span id="check-hi" class="checkmark">✓</span>
+        </div>
+    </div>
+
+    <script>
+        // पेज लोड होते ही पुरानी सेव की हुई भाषा चेक करें
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedLang = localStorage.getItem('appLanguage') || 'en'; // डिफ़ॉल्ट इंग्लिश रहेगा
+            selectLanguage(savedLang, false); // false का मतलब है सिर्फ UI सेट करना, री-सेव नहीं
+        });
+
+        function selectLanguage(lang, shouldSave = true) {
+            const checkEn = document.getElementById('check-en');
+            const checkHi = document.getElementById('check-hi');
+            const pageTitle = document.getElementById('page-title');
+            
+            if (lang === 'en') {
+                checkEn.classList.add('active');
+                checkHi.classList.remove('active');
+                pageTitle.innerText = "Language";
+            } else {
+                checkEn.classList.remove('active');
+                checkHi.classList.add('active');
+                pageTitle.innerText = "भाषा";
+            }
+
+            // अगर यूजर ने क्लिक किया है, तो मेमोरी में सेव करें
+            if (shouldSave) {
+                localStorage.setItem('appLanguage', lang);
+            }
+        }
+    </script>
+</body>
+</html>

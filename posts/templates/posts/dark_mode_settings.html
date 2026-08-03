@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Mode</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+        .header { padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #1c1c1e; }
+        .header a { color: #fff; text-decoration: none; font-size: 22px; margin-right: 15px; }
+        .header h2 { font-size: 18px; font-weight: 600; margin: 0; }
+        .menu-list { background: #1c1c1e; margin: 15px; border-radius: 12px; overflow: hidden; }
+        .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid #2c2c2e; color: #fff; cursor: pointer; }
+        .menu-item:last-child { border-bottom: none; }
+        .radio-btn { width: 20px; height: 20px; border-radius: 50%; border: 2px solid #8e8e8e; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+        .radio-btn.active { border-color: #0095f6; background-color: #0095f6; }
+    </style>
+</head>
+<body>
+    <div class="header"><a href="{% url 'settings' %}">←</a><h2>Dark mode</h2></div>
+    <div class="menu-list">
+        <div class="menu-item" onclick="toggleDarkMode('on')">
+            <span>On</span>
+            <div id="radio-on" class="radio-btn active"></div>
+        </div>
+        <div class="menu-item" onclick="toggleDarkMode('off')">
+            <span>Off</span>
+            <div id="radio-off" class="radio-btn"></div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDarkMode(status) {
+            const radioOn = document.getElementById('radio-on');
+            const radioOff = document.getElementById('radio-off');
+            
+            if (status === 'on') {
+                radioOn.classList.add('active');
+                radioOff.classList.remove('active');
+                document.body.style.backgroundColor = '#000';
+            } else {
+                radioOn.classList.remove('active');
+                radioOff.classList.add('active');
+                // टेस्टिंग के लिए 'Off' करने पर बैकग्राउंड सफ़ेद हो जाएगा
+                document.body.style.backgroundColor = '#fff';
+                document.body.style.color = '#000';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<div class="upload-page">
+    <h2>New Reel</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- Video Upload -->
+        <label>📹 Video Upload</label>
+        <input type="file" id="videoInput" name="video" accept="video/*">
+        <video id="preview" controls style="width:100%; margin-top:10px;"></video>
+
+        <!-- Caption -->
+        <textarea id="caption" name="caption" placeholder="Write a caption..."></textarea>
+        <hr>
+
+        <!-- Location -->
+        <label>📍 Location</label>
+        <input type="text" id="location" name="location" placeholder="Ranchi, Jharkhand">
+
+        <!-- Tag People / Mention -->
+        <label>👥 Tag People</label>
+        <input type="text" id="tagPeople" name="tag_people" placeholder="@username">
+
+        <!-- Privacy -->
+        <label>🔒 Privacy</label>
+        <select id="privacy" name="privacy">
+            <option value="public">🌐 Public</option>
+            <option value="followers">👥 Followers Only</option>
+            <option value="private">🔒 Private</option>
+        </select>
+
+        <!-- Add Music -->
+        <label>🎵 Add Music</label>
+        <input type="file" id="musicInput" name="music" accept="audio/*">
+
+        <!-- Cover Image -->
+        <label>🖼️ Cover Image</label>
+        <input type="file" id="coverInput" name="cover_image" accept="image/*">
+        <img id="coverPreview" style="display:none; width:120px; border-radius:10px; margin-top:10px;">
+
+        <!-- Emojis -->
+        <label>😀 Emojis</label>
+        <div class="emoji-box">
+            <span onclick="addEmoji('😀')">😀</span>
+            <span onclick="addEmoji('😂')">😂</span>
+            <span onclick="addEmoji('❤️')">❤️</span>
+            <span onclick="addEmoji('🔥')">🔥</span>
+        </div>
+
+        <!-- Reel Duration -->
+        <label>⏱️ Reel Duration</label>
+        <select id="duration" name="duration">
+            <option value="15">15 Seconds</option>
+            <option value="30">30 Seconds</option>
+            <option value="60">60 Seconds</option>
+            <option value="90">90 Seconds</option>
+        </select>
+
+        <!-- Hashtags -->
+        <label># Hashtags</label>
+        <div class="hashtags">
+            <button type="button" onclick="addHash('#viral')">#viral</button>
+            <button type="button" onclick="addHash('#reels')">#reels</button>
+            <button type="button" onclick="addHash('#trending')">#trending</button>
+            <button type="button" onclick="addHash('#instaweb')">#instaweb</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress">
+            <div id="uploadProgress"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <button type="button" onclick="saveDraft()">Save Draft</button>
+        
+        <label>✂️ Trim Video</label>
+        <input type="range" id="trimStart" min="0" max="100" value="0">
+        <input type="range" id="trimEnd" min="0" max="100" value="100">
+
+        <label>🎨 Filter</label>
+        <select id="filterSelect" onchange="applyFilter()">
+            <option value="none">Normal</option>
+            <option value="grayscale(1)">Black & White</option>
+            <option value="sepia(1)">Sepia</option>
+            <option value="contrast(1.5)">High Contrast</option>
+            <option value="brightness(1.2)">Bright</option>
+        </select>
+
+        <label>😀 Stickers</label>
+        <div class="stickers">
+            <span onclick="addSticker('🔥')">🔥</span>
+            <span onclick="addSticker('❤️')">❤️</span>
+            <span onclick="addSticker('😍')">😍</span>
+            <span onclick="addSticker('😎')">😎</span>
+        </div>
+
+        <button type="submit">🚀 Upload Reel</button>
+    </form>
+</div>
+{% endblock %}

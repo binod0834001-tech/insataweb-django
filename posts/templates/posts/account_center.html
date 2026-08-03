@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #000; color: #fff; margin: 0; padding: 0; }
+        .header { display: flex; align-items: center; justify-content: space-between; padding: 15px; }
+        .header a { color: #fff; font-size: 20px; text-decoration: none; }
+        .meta-logo { text-align: center; font-weight: bold; font-size: 16px; letter-spacing: 1px; color: #fff; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+        .title-section { text-align: center; padding: 0 20px 20px 20px; }
+        .title-section h1 { font-size: 22px; margin: 0 0 8px 0; }
+        .title-section p { font-size: 13px; color: #8e8e8e; margin: 0; line-height: 1.4; }
+        .title-section a { color: #0095f6; text-decoration: none; }
+        
+        .profile-card { background: #1c1c1e; margin: 10px 15px; border-radius: 12px; padding: 15px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #fff; }
+        .profile-left { display: flex; align-items: center; gap: 12px; }
+        .profile-avatar { width: 45px; height: 45px; background: #2c2c2e; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
+        .profile-info h3 { margin: 0; font-size: 15px; }
+        .profile-info p { margin: 3px 0 0 0; font-size: 13px; color: #8e8e8e; }
+        .arrow { color: #8e8e8e; font-size: 14px; }
+
+        .menu-list { background: #1c1c1e; margin: 15px; border-radius: 12px; overflow: hidden; }
+        .menu-item { display: flex; align-items: center; justify-content: space-between; padding: 15px; text-decoration: none; color: #fff; border-bottom: 1px solid #2c2c2e; }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-left { display: flex; align-items: center; gap: 15px; }
+        .menu-item-left i { font-size: 18px; width: 22px; color: #fff; }
+        .menu-item span { font-size: 15px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="{% url 'settings' %}"><i class="fas fa-times"></i></a>
+    </div>
+
+    <div class="meta-logo">
+        <i class="fa-solid fa-infinity"></i> Meta
+    </div>
+
+    <div class="title-section">
+        <h1>Accounts Center</h1>
+        <p>Manage your connected experiences and account settings across Meta technologies. <a href="#">Learn more</a></p>
+    </div>
+
+    <a href="{% url 'edit_profile' %}" class="profile-card">
+        <div class="profile-left">
+            <div class="profile-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h3>Profiles and personal details</h3>
+                <p>{{ request.user.username }}</p>
+            </div>
+        </div>
+        <span class="arrow">&gt;</span>
+    </a>
+
+    <div class="menu-list">
+        <a href="{% url 'security_settings' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-shield-alt"></i><span>Password and security</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+        <a href="{% url 'settings' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-project-diagram"></i><span>Connected experiences</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+        <a href="{% url 'your_activity' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-id-card"></i><span>Your information and permissions</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+        <a href="{% url 'privacy_settings' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-bullhorn"></i><span>Ad preferences</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+        <a href="{% url 'settings' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-credit-card"></i><span>Meta Pay</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+        <a href="{% url 'settings' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-sync-alt"></i><span>Subscriptions</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+        <a href="{% url 'archive' %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-images"></i><span>Your media gallery</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+    </div>
+
+    <div class="menu-list">
+        <a href="{% url 'profile' request.user.username %}" class="menu-item">
+            <div class="menu-item-left"><i class="fas fa-user-circle"></i><span>Manage accounts</span></div>
+            <span class="arrow">&gt;</span>
+        </a>
+    </div>
+
+</body>
+</html>

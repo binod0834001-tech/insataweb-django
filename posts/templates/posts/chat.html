@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chats</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{background:#000;color:#fff;}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+font-size:20px;
+font-weight:bold;
+border-bottom:1px solid #333;
+}
+
+.search{
+padding:10px;
+}
+
+.search input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#222;
+color:#fff;
+}
+
+.chat{
+display:flex;
+align-items:center;
+padding:12px;
+border-bottom:1px solid #222;
+cursor:pointer;
+}
+
+.chat:hover{
+background:#111;
+}
+
+.chat img{
+width:55px;
+height:55px;
+border-radius:50%;
+margin-right:12px;
+object-fit:cover;
+}
+
+.info{
+flex:1;
+}
+
+.name{
+font-weight:bold;
+}
+
+.msg{
+color:#aaa;
+font-size:14px;
+margin-top:4px;
+}
+
+.time{
+font-size:12px;
+color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<span>Chats</span>
+<span>✏️</span>
+</div>
+
+<div class="search">
+<input type="text" placeholder="Search chats...">
+</div>
+
+<div class="chat">
+<img src="images/profile1.jpg">
+<div class="info">
+<div class="name">Rahul</div>
+<div class="msg">Hello 👋</div>
+</div>
+<div class="time">2m</div>
+</div>
+
+<div class="chat">
+<img src="images/profile2.jpg">
+<div class="info">
+<div class="name">Priya</div>
+<div class="msg">Photo sent 📷</div>
+</div>
+<div class="time">10m</div>
+</div>
+
+<div class="chat">
+<img src="images/profile3.jpg">
+<div class="info">
+<div class="name">Aman</div>
+<div class="msg">Typing...</div>
+</div>
+<div class="time">Now</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,294 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reels - Instaweb</title>
+    <link rel="stylesheet" href="{% static 'css/reels.css' %}">
+</head>
+<body>
+
+    <div class="reels-container">
+        <!-- Reel 1 -->
+        <div class="reel">
+<div class="reel-details">
+
+    <span class="trending">🔥 Trending</span>
+
+    <h3>@rahul_official ✔</h3>
+
+    <p class="caption">
+        Beautiful Sunset 🌅
+        <span class="hashtag">#Nature</span>
+        <span class="hashtag">#Travel</span>
+    </p>
+
+    <p class="location">📍 Ranchi, India</p>
+
+    <p class="views">
+        👁️ <span id="viewCount">15240</span> Views
+    </p>
+
+<div class="reel-actions">
+
+    <button onclick="toggleLike()">
+        ❤️
+        <span id="likes">12.5K</span>
+    </button>
+
+    <button onclick="openComments()">
+        💬
+        <span>892</span>
+    </button>
+
+    <button onclick="openShare()">
+        📤
+        <span>Share</span>
+    </button>
+
+    <button onclick="toggleSave()">
+        🔖
+        <span id="saveText">Save</span>
+    </button>
+
+</div></div>            <video src="/media/reels_videos/85802.mp4" loop playsinline></video>
+            <div class="double-tap-heart">❤️</div>
+            <div class="video-status-icon" id="statusIcon-0">▶️</div>
+            
+            <!-- Bottom Left Profile & Audio Info -->
+            <div class="reel-footer-info">
+                <div class="reel-user-info">
+                    <span class="username">@instaweb_user</span>
+                    <button class="follow-chip" onclick="toggleFollowChip(this)">Follow</button>
+                </div>
+                <div class="reel-audio">
+                    <span>🎵 Original Audio - Instaweb</span>
+                </div>
+            </div>
+
+            <!-- Spinning Music Disc (Bottom Right) -->
+            <div class="rotating-disc">
+                <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=100&h=100&fit=crop" alt="disc">
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Reel 2 -->
+        <div class="reel">
+            <video src="/media/reels_videos/85967.mp4" loop playsinline></video>
+            <div class="double-tap-heart">❤️</div>
+            <div class="video-status-icon" id="statusIcon-1">▶️</div>
+            
+            <div class="reel-footer-info">
+                <div class="reel-user-info">
+                    <span class="username">@creator_two</span>
+                    <button class="follow-chip" onclick="toggleFollowChip(this)">Follow</button>
+                </div>
+                <div class="reel-audio">
+                    <span>🎵 Trending Sound</span>
+                </div>
+            </div>
+
+            <div class="rotating-disc">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=100&h=100&fit=crop" alt="disc">
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Sidebar Actions -->
+    <div class="right-sidebar">
+        <div class="action-btn" onclick="toggleLike(event)">
+            <span id="LikeIcon">🤍</span>
+            <p id="LikeCount">0</p>
+        </div>
+        <div class="action-btn" onclick="toggleSave(event)">
+            <span id="SaveIcon">📥</span>
+            <p id="SaveText">Save</p>
+        </div>
+        <div class="action-btn" onclick="openComments(event)">
+            <span>💬</span>
+            <p>Comments</p>
+        </div>
+        <div class="action-btn" onclick="triggerNativeShare(event)">
+            <span>📤</span>
+            <p>Share</p>
+        </div>
+    </div>
+
+    <!-- Comments Bottom Sheet -->
+    <div id="commentSheet" class="bottom-sheet">
+        <div class="sheet-header">
+            <h3>Comments</h3>
+            <span onclick="closeComments()">&times;</span>
+        </div>
+        <div class="sheet-body">
+            <p><b>Bablu:</b> Awesome 🔥</p>
+            <p><b>Priya:</b> Nice Reel ❤️</p>
+            <p><b>Anant:</b> Amazing 👏</p>
+        </div>
+        <div class="sheet-footer">
+            <input type="text" placeholder="Add a comment...">
+            <button>Post</button>
+        </div>
+    </div>
+
+    <div id="overlay" class="overlay" onclick="closeAllSheets()"></div>
+
+    <script>
+        const reels = document.querySelectorAll(".reel");
+
+        // Intersection Observer for Auto Play/Pause & Disc Rotation
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target.querySelector("video");
+                const disc = entry.target.querySelector(".rotating-disc");
+                const index = Array.from(reels).indexOf(entry.target);
+                const statusIcon = document.getElementById(`statusIcon-${index}`);
+
+                if (entry.isIntersecting) {
+                    video.play();
+                    if(disc) disc.style.animationPlayState = 'running';
+                    statusIcon.style.opacity = '0';
+                } else {
+                    video.pause();
+                    video.currentTime = 0;
+                    if(disc) disc.style.animationPlayState = 'paused';
+                }
+            });
+        }, { threshold: 0.7 });
+
+        reels.forEach(reel => observer.observe(reel));
+
+        // Progress Bar updater
+        reels.forEach((reel) => {
+            const video = reel.querySelector("video");
+            const progressBar = reel.querySelector(".progress-bar");
+
+            video.addEventListener("timeupdate", () => {
+                if (video.duration) {
+                    const percentage = (video.currentTime / video.duration) * 100;
+                    progressBar.style.width = percentage + "%";
+                }
+            });
+        });
+
+        // Long Press to Pause / Tap & Double Tap Logic
+        let lastTapTime = 0;
+        let pressTimer = null;
+
+        reels.forEach((reel) => {
+            const video = reel.querySelector("video");
+            const disc = reel.querySelector(".rotating-disc");
+            const index = Array.from(reels).indexOf(reel);
+            const statusIcon = document.getElementById(`statusIcon-${index}`);
+
+            // Touch / Mouse Down (Long press start)
+            reel.addEventListener('pointerdown', (e) => {
+                if(e.target.closest('.right-sidebar') || e.target.closest('.bottom-sheet')) return;
+                
+                pressTimer = setTimeout(() => {
+                    video.pause();
+                    if(disc) disc.style.animationPlayState = 'paused';
+                    statusIcon.innerHTML = '⏸️';
+                    statusIcon.style.opacity = '1';
+                }, 300); // 300ms hold = pause
+            });
+
+            // Touch / Mouse Up (Cancel long press & check double tap)
+            reel.addEventListener('pointerup', (e) => {
+                if(e.target.closest('.right-sidebar') || e.target.closest('.bottom-sheet')) return;
+                clearTimeout(pressTimer);
+
+                // Agar video pause ho chuki thi long press ki wajah se, toh usko play kar do wapas release par
+                if (video.paused && statusIcon.style.opacity === '1') {
+                    video.play();
+                    if(disc) disc.style.animationPlayState = 'running';
+                    statusIcon.style.opacity = '0';
+                    return;
+                }
+
+                const currentTime = new Date().getTime();
+                const tapLength = currentTime - lastTapTime;
+
+                if (tapLength < 300 && tapLength > 0) {
+                    // Double Tap Like
+                    const heart = reel.querySelector('.double-tap-heart');
+                    if (!liked) toggleLike();
+                    heart.classList.add('animate');
+                    setTimeout(() => heart.classList.remove('animate'), 800);
+                }
+                lastTapTime = currentTime;
+            });
+        });
+
+        // Native Web Share API
+        function triggerNativeShare(e) {
+            if(e) e.stopPropagation();
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Check out this Reel!',
+                    text: 'Amazing reel on Instaweb',
+                    url: window.location.href,
+                }).catch((error) => console.log('Sharing failed', error));
+            } else {
+                alert("Share not supported on this browser. Link copied!");
+            }
+        }
+
+        // Like, Save, Follow Logic
+        let liked = false;
+        let likes = 0;
+        function toggleLike(e) {
+            if(e) e.stopPropagation();
+            const icon = document.getElementById('LikeIcon');
+            const count = document.getElementById('LikeCount');
+            liked = !liked;
+            likes += liked ? 1 : -1;
+            icon.innerHTML = liked ? '❤️' : '🤍';
+            count.innerHTML = likes;
+        }
+
+        let saved = false;
+        function toggleSave(e) {
+            if(e) e.stopPropagation();
+            const icon = document.getElementById('SaveIcon');
+            const text = document.getElementById('SaveText');
+            saved = !saved;
+            icon.innerHTML = saved ? '📁' : '📥';
+            text.innerHTML = saved ? 'Saved' : 'Save';
+        }
+
+        function toggleFollowChip(btn) {
+            event.stopPropagation();
+            if (btn.innerText === "Follow") {
+                btn.innerText = "Following";
+                btn.style.background = "#555";
+            } else {
+                btn.innerText = "Follow";
+                btn.style.background = "#0095f6";
+            }
+        }
+
+        function openComments(e) {
+            if(e) e.stopPropagation();
+            document.getElementById('commentSheet').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+        function closeComments() {
+            document.getElementById('commentSheet').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+        function closeAllSheets() {
+            closeComments();
+        }
+    </script>
+</body>
+</html>

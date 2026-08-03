@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Story</title>
+    <style>
+        body { background-color: #000; color: #fff; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; font-family: sans-serif; }
+        .story-card { width: 100%; max-width: 400px; height: 80vh; display: flex; flex-direction: column; justify-content: space-between; position: relative; background: #111; border-radius: 12px; overflow: hidden; }
+        .story-header { display: flex; align-items: center; padding: 15px; background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent); position: absolute; top: 0; width: 100%; box-sizing: border-box; }
+        .username { font-weight: bold; font-size: 14px; margin-left: 10px; }
+        .story-img { width: 100%; height: 100%; object-fit: cover; }
+        .story-footer { padding: 15px; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); position: absolute; bottom: 0; width: 100%; box-sizing: border-box; }
+        .back-btn { position: absolute; top: 20px; right: 20px; color: #fff; text-decoration: none; font-size: 24px; z-index: 10; }
+    </style>
+</head>
+<body>
+
+    <a href="{% url 'feed' %}" class="back-btn">&times;</a>
+
+    <div class="story-card">
+        <div class="story-header">
+            <span class="username">{{ story.user.username }}</span>
+        </div>
+
+        <img src="{{ story.image.url }}" alt="Story Image" class="story-img">
+
+        {% if story.caption or story.music_file %}
+        <div class="story-footer">
+            {% if story.caption %}<p>{{ story.caption }}</p>{% endif %}
+            {% if story.music_file %}
+            <audio controls autoplay style="width: 100%; margin-top: 5px;">
+                <source src="{{ story.music_file.url }}" type="audio/mpeg">
+            </audio>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

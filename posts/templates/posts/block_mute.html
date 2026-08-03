@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blocked and Muted Accounts</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #000; color: #fff; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: #121212; padding: 20px; border-radius: 8px; }
+        .back-btn { display: inline-block; margin-bottom: 15px; color: #0095f6; text-decoration: none; font-weight: 600; }
+        h2 { border-bottom: 1px solid #262626; padding-bottom: 10px; margin-top: 0; font-size: 20px; }
+        .tabs { display: flex; border-bottom: 1px solid #262626; margin-bottom: 20px; }
+        .tab { flex: 1; text-align: center; padding: 10px; font-size: 14px; font-weight: 600; color: #a8a8a8; cursor: pointer; border-bottom: 2px solid transparent; }
+        .tab.active { color: #fff; border-bottom-color: #fff; }
+        .empty-state { text-align: center; padding: 40px 20px; color: #a8a8a8; }
+        .empty-title { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'settings' %}" class="back-btn">&larr; Back to Settings</a>
+        <h2>Blocked and Muted Accounts</h2>
+        
+        <div class="tabs">
+            <div class="tab active">Blocked Accounts</div>
+            <div class="tab">Muted Accounts</div>
+        </div>
+
+        <div class="empty-state">
+            <div class="empty-title">No blocked accounts</div>
+            <p style="font-size: 13px; margin: 0;">When you block someone, they won't be able to find your profile, posts or story on Instagram.</p>
+        </div>
+    </div>
+</body>
+</html>

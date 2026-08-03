@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive</title>
+    <style>
+        body { background-color: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+        .header { padding: 15px; display: flex; align-items: center; border-bottom: 1px solid #2c2c2e; }
+        .header a { color: #fff; text-decoration: none; font-size: 22px; margin-right: 15px; }
+        .header .dropdown { font-size: 18px; font-weight: 600; display: flex; align-items: center; cursor: pointer; }
+        .header .dropdown::after { content: " ▾"; font-size: 12px; margin-left: 5px; color: #8e8e8e; }
+        .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 70vh; text-align: center; padding: 0 40px; }
+        .icon-circle { width: 90px; height: 90px; border-radius: 50%; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 35px; margin-bottom: 20px; }
+        h1 { font-size: 20px; font-weight: 700; margin: 0 0 10px 0; }
+        p { font-size: 14px; color: #8e8e8e; margin: 0; line-height: 1.4; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="{% url 'settings' %}">←</a>
+        <div class="dropdown">Stories archive</div>
+    </div>
+    <div class="empty-state">
+        <div class="icon-circle">🕒</div>
+        <h1>Add to your archive</h1>
+        <p>Keep your stories here after they disappear, so only you can see them.</p>
+    </div>
+</body>
+</html>

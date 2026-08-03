@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Settings</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #fafafa; margin: 0; padding: 20px; color: #262626; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { border-bottom: 1px solid #dbdbdb; padding-bottom: 10px; margin-top: 0; }
+        .option { padding: 15px 0; border-bottom: 1px solid #efefef; font-size: 15px; }
+        a { color: #0095f6; text-decoration: none; font-weight: 500; }
+        .back-btn { display: inline-block; margin-bottom: 15px; color: #0095f6; text-decoration: none; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'settings' %}" class="back-btn">&larr; Back to Settings</a>
+        <h2>Security & Safety</h2>
+        <div class="option">
+            <p style="margin: 0;"><strong>Password:</strong> <a href="{% url 'change_password' %}">Change Password</a></p>
+        </div>
+        <div class="option">
+            <p style="margin: 0;"><strong>Login Activity:</strong> <a href="{% url 'login_activity' %}">Check where you're logged in</a></p>
+        </div>
+        <div class="option">
+            <p style="margin: 0;"><strong>Saved Login Info:</strong> Enabled</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two-Factor Authentication</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #000; color: #fff; margin: 0; padding: 20px; }
+        .container { max-width: 600px; margin: auto; background: #121212; padding: 20px; border-radius: 8px; }
+        .back-btn { display: inline-block; margin-bottom: 15px; color: #0095f6; text-decoration: none; font-weight: 600; }
+        h2 { border-bottom: 1px solid #262626; padding-bottom: 10px; margin-top: 0; font-size: 20px; }
+        p { color: #a8a8a8; font-size: 14px; line-height: 1.5; }
+        .section-title { font-size: 12px; color: #a8a8a8; margin: 25px 0 10px 0; font-weight: 600; text-transform: uppercase; }
+        .option-card { padding: 15px; border: 1px solid #262626; border-radius: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; background: #1a1a1a; }
+        .option-info { flex: 1; padding-right: 15px; }
+        .option-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; color: #fff; }
+        .option-desc { font-size: 12px; color: #a8a8a8; margin: 0; }
+        
+        /* Switch Toggle Button */
+        .switch { position: relative; display: inline-block; width: 44px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #363636; transition: .4s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #0095f6; }
+        input:checked + .slider:before { transform: translateX(20px); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="{% url 'security_settings' %}" class="back-btn">&larr; Back to Security</a>
+        <h2>Two-Factor Authentication</h2>
+        <p>Two-factor authentication protects your account by requiring an extra code when you log in on a device we don't recognize.</p>
+        
+        <div class="section-title">How you get security codes</div>
+        
+        <div class="option-card">
+            <div class="option-info">
+                <div class="option-title">Authentication App (Recommended)</div>
+                <div class="option-desc">Get codes from an app like Duo or Google Authenticator.</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="option-card">
+            <div class="option-info">
+                <div class="option-title">Text Message (SMS)</div>
+                <div class="option-desc">We'll send a code to your mobile phone.</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="option-card">
+            <div class="option-info">
+                <div class="option-title">WhatsApp</div>
+                <div class="option-desc">Get your login security codes via WhatsApp.</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="section-title">Additional Security</div>
+        <div class="option-card">
+            <div class="option-info">
+                <div class="option-title">Backup / Recovery Codes</div>
+                <div class="option-desc">Use login codes when you don't have your phone.</div>
+            </div>
+            <span style="color: #0095f6; font-size: 14px; cursor: pointer;">View &gt;</span>
+        </div>
+    </div>
+</body>
+</html>

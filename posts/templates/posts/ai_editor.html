@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Editor</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        body { background-color: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+        .header { padding: 15px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1c1c1e; }
+        .header a { color: #fff; text-decoration: none; font-size: 20px; }
+        .header h2 { font-size: 18px; font-weight: 600; margin: 0; color: #0095f6; }
+        
+        .editor-container { flex: 1; display: flex; position: relative; background: #050505; }
+        .video-preview { flex: 1; display: flex; align-items: center; justify-content: center; position: relative; flex-direction: column; }
+        .placeholder-screen { width: 85%; aspect-ratio: 9/16; background: #1c1c1e; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 2px dashed #3a3a3c; position: relative; overflow: hidden; }
+        
+        /* Speed Indicator Badge */
+        .speed-badge { position: absolute; top: 15px; left: 15px; background: rgba(0,149,246,0.8); padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: bold; display: none; }
+        /* Dynamic Music Track Badge */
+        .music-badge { position: absolute; bottom: 15px; left: 15px; background: rgba(0,0,0,0.7); padding: 6px 12px; border-radius: 20px; font-size: 12px; display: flex; align-items: center; gap: 6px; border: 1px solid #2c2c2e; display: none; }
+        /* Auto Caption Preview Text */
+        .caption-preview { position: absolute; bottom: 60px; width: 80%; text-align: center; background: rgba(0,0,0,0.6); padding: 6px; border-radius: 6px; font-size: 13px; color: #ffeb3b; font-weight: bold; display: none; line-height: 1.4; }
+
+        /* Side Toolbar */
+        .sidebar-tools { position: absolute; right: 15px; top: 20px; display: flex; flex-direction: column; gap: 18px; background: rgba(0,0,0,0.6); padding: 12px; border-radius: 30px; border: 1px solid #2c2c2e; z-index: 5; }
+        .tool-btn { background: transparent; border: none; color: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font-size: 18px; width: 45px; }
+        .tool-btn span { font-size: 9px; color: #a8a8a8; font-weight: 500; text-transform: uppercase; text-align: center; }
+        
+        /* Bottom Controls */
+        .bottom-controls { background: #1c1c1e; padding: 20px; border-top-left-radius: 20px; border-top-right-radius: 20px; z-index: 4; }
+        .feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+        .feature-card { background: #2c2c2e; padding: 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+        .feature-card i { font-size: 18px; color: #0095f6; }
+        .feature-card div h4 { margin: 0; font-size: 13px; font-weight: 600; }
+        .feature-card div p { margin: 2px 0 0 0; font-size: 10px; color: #a8a8a8; }
+        .btn-upload { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: #fff; border: none; width: 100%; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* Full Screen Slide-up Popups */
+        .popup-panel { position: fixed; bottom: -100%; left: 0; width: 100%; background: #1c1c1e; border-top-left-radius: 20px; border-top-right-radius: 20px; border-top: 1px solid #2c2c2e; z-index: 100; transition: bottom 0.3s ease; padding: 20px; box-sizing: border-box; }
+        .popup-panel.open { bottom: 0; }
+        .popup-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .popup-header h3 { margin: 0; font-size: 16px; font-weight: 600; }
+        .popup-header i { cursor: pointer; font-size: 18px; color: #8e8e8e; }
+        
+        /* Music List View */
+        .music-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #2c2c2e; cursor: pointer; }
+        .music-list-item:last-child { border-bottom: none; }
+        .music-meta h4 { margin: 0; font-size: 14px; }
+        .music-meta p { margin: 3px 0 0 0; font-size: 12px; color: #8e8e8e; }
+        .play-btn { color: #0095f6; font-size: 14px; }
+
+        /* Speed Control Grid */
+        .speed-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .speed-opt { background: #2c2c2e; padding: 12px; border-radius: 8px; text-align: center; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .speed-opt.active { background: #0095f6; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <a href="{% url 'settings' %}"><i class="fa-solid fa-xmark"></i></a>
+        <h2>🤖 AI Video Studio</h2>
+        <a href="#" style="color: #34c759; font-size: 15px; font-weight: bold;"><i class="fa-solid fa-cloud-arrow-up"></i> 4K</a>
+    </div>
+
+    <div class="editor-container">
+        <div class="video-preview">
+            <div class="placeholder-screen">
+                <!-- Badges dynamically managed by JS -->
+                <div class="speed-badge" id="speedBadge">1.0x Speed</div>
+                <div class="music-badge" id="musicBadge"><i class="fa-solid fa-music"></i> <span id="currentTrack">None</span></div>
+                <div class="caption-preview" id="captionPreview">AI कैप्शंस लोड हो रहे हैं...</div>
+
+                <i class="fa-solid fa-clapperboard" style="font-size: 40px; color: #3a3a3c; margin-bottom: 10px;"></i>
+                <p style="font-size: 13px; color: #8e8e8e; margin: 0;">वीडियो लाइव एडिट मोड एक्टिव</p>
+            </div>
+        </div>
+
+        <!-- Side Tools -->
+        <div class="sidebar-tools">
+            <button class="tool-btn" onclick="openPopup('musicPopup')"><i class="fa-solid fa-music"></i><span>Music</span></button>
+            <button class="tool-btn" onclick="alert('AI Effects activated!')"><i class="fa-solid fa-wand-magic-sparkles" style="color: #f5a623;"></i><span>Effects</span></button>
+            <button class="tool-btn" onclick="openPopup('speedPopup')"><i class="fa-solid fa-gauge-high"></i><span>Speed</span></button>
+            <button class="tool-btn" onclick="alert('Timer set for 3 seconds')"><i class="fa-solid fa-stopwatch"></i><span>Timer</span></button>
+        </div>
+    </div>
+
+    <div class="bottom-controls">
+        <div class="feature-grid">
+            <div class="feature-card" onclick="generateAICaptions()">
+                <i class="fa-solid fa-closed-captioning"></i>
+                <div>
+                    <h4>Auto Captions</h4>
+                    <p>AI ऑटो सबटाइटल्स</p>
+                </div>
+            </div>
+            <div class="feature-card" onclick="alert('AI Templates loading...')">
+                <i class="fa-solid fa-cubes"></i>
+                <div>
+                    <h4>AI Templates</h4>
+                    <p>ट्रेंडिंग कट्स और बीट्स</p>
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn-upload" onclick="alert('Reel Exported in 4K Quality!')"><i class="fa-solid fa-video"></i> Create AI Reel</button>
+    </div>
+
+    <!-- 1. TRENDING MUSIC POPUP -->
+    <div class="popup-panel" id="musicPopup">
+        <div class="popup-header">
+            <h3>Trending Music</h3>
+            <i class="fa-solid fa-xmark" onclick="closePopup('musicPopup')"></i>
+        </div>
+        <div class="music-list-item" onclick="selectMusic('Calm Down', 'Rema')">
+            <div class="music-meta"><h4>Calm Down</h4><p>Rema • Trending Track</p></div>
+            <div class="play-btn"><i class="fa-solid fa-plus"></i> Use</div>
+        </div>
+        <div class="music-list-item" onclick="selectMusic('Mi Amor', 'Sharn')">
+            <div class="music-meta"><h4>Mi Amor</h4><p>Sharn • Punjabi Beats</p></div>
+            <div class="play-btn"><i class="fa-solid fa-plus"></i> Use</div>
+        </div>
+        <div class="music-list-item" onclick="selectMusic('Softly', 'Karan Aujla')">
+            <div class="music-meta"><h4>Softly</h4><p>Karan Aujla • Viral Reels</p></div>
+            <div class="play-btn"><i class="fa-solid fa-plus"></i> Use</div>
+        </div>
+    </div>
+
+    <!-- 2. SPEED CONTROL POPUP -->
+    <div class="popup-panel" id="speedPopup">
+        <div class="popup-header">
+            <h3>Speed Control</h3>
+            <i class="fa-solid fa-xmark" onclick="closePopup('speedPopup')"></i>
+        </div>
+        <div class="speed-grid">
+            <div class="speed-opt" onclick="changeSpeed('0.5x', this)">0.5x</div>
+            <div class="speed-opt active" onclick="changeSpeed('1.0x', this)">1x</div>
+            <div class="speed-opt" onclick="changeSpeed('2.0x', this)">2x</div>
+            <div class="speed-opt" onclick="changeSpeed('3.0x', this)">3x</div>
+        </div>
+    </div>
+
+    <script>
+        // Popup Management
+        function openPopup(id) {
+            document.getElementById(id).classList.add('open');
+        }
+        function closePopup(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+
+        // Feature 1: Music Selector Logic
+        function selectMusic(trackName, artist) {
+            document.getElementById('musicBadge').style.display = 'flex';
+            document.getElementById('currentTrack').innerText = trackName + " - " + artist;
+            closePopup('musicPopup');
+        }
+
+        // Feature 2: Speed Control Logic
+        function changeSpeed(speed, element) {
