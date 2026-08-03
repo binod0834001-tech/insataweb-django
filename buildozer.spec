@@ -6,11 +6,9 @@
 [app]
 
 # (str) Title of your application
-title = My Application
-
+title = instaweb
 # (str) Package name
-package.name = myapp
-
+package.name = instaweb
 # (str) Package domain (needed for android/ios packaging)
 package.domain = org.test
 
@@ -42,8 +40,8 @@ version = 0.1
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy
 
+requirements = python3,django
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
 # requirements.source.kivy = ../../kivy
